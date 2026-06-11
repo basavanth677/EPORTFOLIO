@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basavanth Reddy | Eportfolio</title>
+    <meta name="description" content="Professional portfolio of Basavanth Reddy - Full Stack Developer based in Bengaluru, Karnataka, India. Explore projects, skills, and experience.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="navbar-container">
+        <div class="navbar-content max-width-wrapper">
+            <a href="#" class="logo-link">
+                <span class="logo-text">BR</span>
+                <span class="logo-dot">.</span>
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="#about" class="nav-item">About</a>
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#experience" class="nav-item">Experience</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="icon-button" aria-label="Toggle dark/light theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+
+                <!-- Live Editor Toggle -->
+                <button id="customizer-toggle" class="premium-button-small" aria-label="Open portfolio editor">
+                    <i data-lucide="sliders" class="icon-spin"></i>
+                    <span>Customize</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="icon-button mobile-only" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu-overlay">
+        <button id="mobile-menu-close" class="icon-button" aria-label="Close menu">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="mobile-menu-links">
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#projects" class="mobile-nav-link">Projects</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-bg-glow hero-glow-1"></div>
+            <div class="hero-bg-glow hero-glow-2"></div>
+            
+            <div class="max-width-wrapper hero-container">
+                <div class="hero-content">
+                    <div class="status-pill animate-fade-in">
+                        <span class="status-indicator-dot"></span>
+                        <span class="status-text" id="hero-status-text">Open for new opportunities</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="highlight-text" id="hero-name">Basavanth Reddy</span>
+                    </h1>
+                    
+                    <h2 class="hero-subtitle">
+                        I am a <span class="typed-text-target" id="hero-title-role">Full Stack Developer</span>
+                    </h2>
+
+                    <p class="hero-description" id="hero-tagline">
+                        Crafting high-performance web experiences and scaling backend architectures from Bengaluru, Karnataka.
+                    </p>
+
+                    <div class="hero-location animate-fade-in-delayed">
+                        <i data-lucide="map-pin" class="location-icon"></i>
+                        <span id="hero-location-text">Bengaluru, Karnataka, India</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="primary-btn">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="secondary-btn">Contact Me</a>
+                    </div>
+                </div>
+
+                <!-- Abstract Decorative Card / Visual Showcase -->
+                <div class="hero-visual-container">
+                    <div class="hero-visual-card">
+                        <div class="card-header-bar">
+                            <span class="bar-dot close"></span>
+                            <span class="bar-dot minimize"></span>
+                            <span class="bar-dot expand"></span>
+                            <span class="bar-filename">portfolio.json</span>
+                        </div>
+                        <div class="card-code-content">
+                            <pre><code><span class="code-keyword">const</span> developer = {
+  name: <span class="code-string">"Basavanth Reddy"</span>,
+  role: <span class="code-string">"Full Stack Engineer"</span>,
+  location: <span class="code-string">"Bengaluru, India"</span>,
+  skills: [
+    <span class="code-string">"TypeScript"</span>, <span class="code-string">"React"</span>, 
+    <span class="code-string">"Node.js"</span>, <span class="code-string">"Python"</span>,
+    <span class="code-string">"SQL"</span>, <span class="code-string">"REST APIs"</span>
+  ],
+  passionateAbout: [
+    <span class="code-string">"Clean Code"</span>,
+    <span class="code-string">"UX Performance"</span>,
+    <span class="code-string">"Scalability"</span>
+  ]
+};</code></pre>
+                        </div>
+                    </div>
+                    <!-- Small absolute subcard -->
+                    <div class="floating-badge-card code-badge">
+                        <i data-lucide="terminal" class="badge-icon"></i>
+                        <div>
+                            <div class="badge-title">Experience</div>
+                            <div class="badge-val" id="stats-experience">2+ Years</div>
+                        </div>
+                    </div>
+                    <div class="floating-badge-card projects-badge">
+                        <i data-lucide="rocket" class="badge-icon"></i>
+                        <div>
+                            <div class="badge-title">Projects Done</div>
+                            <div class="badge-val" id="stats-projects-count">12+ Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding">
+            <div class="max-width-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-info">
+                        <h3 class="about-headline" id="about-headline">Solving complex problems with elegant code</h3>
+                        <p class="about-text" id="about-bio">
+                            I am a developer who loves building things that live on the internet. My interest in web development started from tinkering with scripting, which taught me how web technologies communicate under the hood. 
+                            <br><br>
+                            Today, I specialize in architecting fast, visually striking frontend interfaces and structuring reliable backend APIs. I focus on details, performance, and clean design.
+                        </p>
+                        <div class="social-list">
+                            <a href="mailto:basavanthreddy06@gmail.com" class="social-link-btn" id="social-email" target="_blank" aria-label="Email">
+                                <i data-lucide="mail"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/basavanth-reddy-a82a8a392" class="social-link-btn" id="social-linkedin" target="_blank" aria-label="LinkedIn">
+                                <i data-lucide="linkedin"></i>
+                            </a>
+                            <a href="#" class="social-link-btn" id="social-github" target="_blank" aria-label="GitHub">
+                                <i data-lucide="github"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="about-cards">
+                        <div class="glass-card info-card">
+                            <i data-lucide="layout" class="card-icon cyan-text"></i>
+                            <h4 class="card-card-title">Frontend Design</h4>
+                            <p class="card-card-desc">Designing interfaces with pixel perfection, utilizing modern layout logic, micro-interactions, and visual harmony.</p>
+                        </div>
+                        <div class="glass-card info-card">
+                            <i data-lucide="server" class="card-icon purple-text"></i>
+                            <h4 class="card-card-title">Backend Architecture</h4>
+                            <p class="card-card-desc">Constructing modular backend APIs, handling authentication, databases integration, and robust services processing.</p>
+                        </div>
+                        <div class="glass-card info-card">
+                            <i data-lucide="zap" class="card-icon amber-text"></i>
+                            <h4 class="card-card-title">Performance Opt</h4>
+                            <p class="card-card-desc">Optimizing page loads, minimizing JavaScript bloat, structuring clean queries, and caching efficiently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-padding section-alt-bg">
+            <div class="max-width-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">My Skills</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="skills-container">
+                    <div class="skills-tabs">
+                        <button class="tab-btn active" data-category="all">All</button>
+                        <button class="tab-btn" data-category="frontend">Frontend</button>
+                        <button class="tab-btn" data-category="backend">Backend/Database</button>
+                        <button class="tab-btn" data-category="tools">Tools & Others</button>
+                    </div>
+
+                    <div class="skills-grid" id="skills-grid-container">
+                        <!-- Skills will be rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section-padding">
+            <div class="max-width-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Experience</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="timeline-container" id="experience-timeline">
+                    <!-- Timeline items will be rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section-padding section-alt-bg">
+            <div class="max-width-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="projects-container">
+                    <div class="projects-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                        <button class="filter-btn" data-filter="frontend">Frontend</button>
+                        <button class="filter-btn" data-filter="mobile">Mobile/Other</button>
+                    </div>
+
+                    <div class="projects-grid" id="projects-grid-container">
+                        <!-- Project cards will be rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding">
+            <div class="max-width-wrapper">
+                <div class="section-header">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info-block">
+                        <h3 class="contact-subtitle">Let's build something together</h3>
+                        <p class="contact-desc">
+                            Have an idea, project, or want to discuss opportunities? Drop me a message! I'm responsive and would love to connect.
+                        </p>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="contact-item-text">
+                                    <span class="label">Email Me</span>
+                                    <a href="mailto:basavanthreddy06@gmail.com" class="val" id="contact-email-link">basavanthreddy06@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div class="contact-item-text">
+                                    <span class="label">Location</span>
+                                    <span class="val" id="contact-location-val">Bengaluru, Karnataka, India</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <i data-lucide="linkedin"></i>
+                                </div>
+                                <div class="contact-item-text">
+                                    <span class="label">LinkedIn</span>
+                                    <a href="https://www.linkedin.com/in/basavanth-reddy-a82a8a392" class="val" id="contact-linkedin-link" target="_blank">linkedin.com/in/basavanth-reddy</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-block glass-card">
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Name</label>
+                                    <input type="text" id="form-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Email</label>
+                                    <input type="email" id="form-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" placeholder="Project Inquiry" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <span>Send Message</span>
+                                <i data-lucide="send"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <div class="max-width-wrapper footer-content">
+            <p class="copyright-text">
+                &copy; <span id="footer-year">2026</span> <span id="footer-name">Basavanth Reddy</span>. All rights reserved.
+            </p>
+            <p class="footer-tagline">
+                Designed & Built with passion
+            </p>
+        </div>
+    </footer>
+
+    <!-- Form Success Modal -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="glass-card modal-card animate-zoom-in">
+            <div class="modal-icon-success">
+                <i data-lucide="check-circle-2"></i>
+            </div>
+            <h3 class="modal-title">Message Sent!</h3>
+            <p class="modal-desc">Thank you. Your message has been sent successfully. I will get back to you soon.</p>
+            <button id="close-modal-btn" class="primary-btn">Awesome</button>
+        </div>
+    </div>
+
+    <!-- Live Portfolio Customizer (Sidebar Drawer) -->
+    <div id="customizer-drawer" class="customizer-overlay">
+        <div class="customizer-panel">
+            <div class="customizer-header">
+                <h3><i data-lucide="sliders"></i> Live Portfolio Customizer</h3>
+                <button id="customizer-close" class="icon-button" aria-label="Close Customizer">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="customizer-tabs">
+                <button class="custom-tab-btn active" data-panel="panel-general">Info</button>
+                <button class="custom-tab-btn" data-panel="panel-skills">Skills</button>
+                <button class="custom-tab-btn" data-panel="panel-experience">Jobs</button>
+                <button class="custom-tab-btn" data-panel="panel-projects">Projects</button>
+            </div>
+
+            <div class="customizer-body">
+                <!-- Panel: General Info -->
+                <div id="panel-general" class="custom-panel-content active">
+                    <div class="input-group">
+                        <label for="edit-name">Name</label>
+                        <input type="text" id="edit-name">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-role">Role Title</label>
+                        <input type="text" id="edit-role">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-status">Status Text</label>
+                        <input type="text" id="edit-status">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-tagline">Tagline / Brief Bio</label>
+                        <textarea id="edit-tagline" rows="2"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-location">Location</label>
+                        <input type="text" id="edit-location">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-bio">Full About Bio</label>
+                        <textarea id="edit-bio" rows="4"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-email">Email Address</label>
+                        <input type="email" id="edit-email">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-linkedin">LinkedIn URL</label>
+                        <input type="text" id="edit-linkedin">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-github">GitHub URL</label>
+                        <input type="text" id="edit-github">
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="edit-stats-exp">Years Exp</label>
+                            <input type="text" id="edit-stats-exp">
+                        </div>
+                        <div class="input-group">
+                            <label for="edit-stats-proj">Projects Completed</label>
+                            <input type="text" id="edit-stats-proj">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Skills -->
+                <div id="panel-skills" class="custom-panel-content">
+                    <div class="panel-section-header">
+                        <h4>Manage Skills</h4>
+                        <button class="add-item-btn" id="add-skill-btn">
+                            <i data-lucide="plus"></i> Add Skill
+                        </button>
+                    </div>
+                    <div class="edit-list-container" id="edit-skills-list">
+                        <!-- Skills fields generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Panel: Experience -->
+                <div id="panel-experience" class="custom-panel-content">
+                    <div class="panel-section-header">
+                        <h4>Manage Work History</h4>
+                        <button class="add-item-btn" id="add-job-btn">
+                            <i data-lucide="plus"></i> Add Job
+                        </button>
+                    </div>
+                    <div class="edit-list-container" id="edit-jobs-list">
+                        <!-- Job fields generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Panel: Projects -->
+                <div id="panel-projects" class="custom-panel-content">
+                    <div class="panel-section-header">
+                        <h4>Manage Projects</h4>
+                        <button class="add-item-btn" id="add-project-btn">
+                            <i data-lucide="plus"></i> Add Project
+                        </button>
+                    </div>
+                    <div class="edit-list-container" id="edit-projects-list">
+                        <!-- Project fields generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="customizer-footer">
+                <button class="action-btn save" id="btn-apply-customizer">Apply Live</button>
+                <button class="action-btn export" id="btn-export-customizer">
+                    <i data-lucide="download"></i> Export Config
+                </button>
+                <div class="customizer-info-text">
+                    Export saves your changes as a configuration file. You can replace the config object in <code>script.js</code> with this exported data to keep your updates permanently!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
